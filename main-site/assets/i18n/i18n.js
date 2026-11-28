@@ -37,7 +37,7 @@ function subtags(tag) {
 // The site language closest to a device tag among those sharing its base
 // language: same script first, then same region, then registry order. So with
 // zh-SG and zh-HK on the site, zh-TW gets zh-HK (both Traditional); with only
-// zh-SG, it gets zh-SG. en-US gets en-GB.
+// zh-SG, it gets zh-SG. (English is settled before this, by english().)
 function closest(tag, lang, list) {
   const siblings = list.filter(l => l.code.split('-')[0].toLowerCase() === lang);
   if (siblings.length <= 1) return siblings[0];
@@ -52,8 +52,9 @@ function closest(tag, lang, list) {
 
 // Device base languages the site has under another code. Plain Norwegian (no,
 // no-NO) is written Bokmål by most readers, and browsers treat it as nb, so it
-// gets nb rather than falling through to English; Nynorsk stays nn.
-const ALIASES = { no: 'nb' };
+// gets nb rather than falling through to English; Nynorsk stays nn. Filipino
+// (fil, fil-PH) is the standard form of Tagalog, which the site has as tl.
+const ALIASES = { no: 'nb', fil: 'tl' };
 
 function deviceTags() {
   const tags = navigator.languages && navigator.languages.length
@@ -71,9 +72,24 @@ function deviceTags() {
 // entry sharing that base (pt-PT finds pt-BR). The last step goes beyond
 // section 5 of the spec: without it, a device set to en-US then fr would skip
 // the site's en-GB and land on French.
+//
+// English is settled first, by one rule: a device in American English (en-US,
+// or any tag with the region US) gets en-US, and every other English (plain
+// en, en-AU, en-SG, en-IN ...) gets British English, en-GB. The other English
+// variants (Singlish, Pirate, uwu, Braille, Morse code) are only ever picked
+// by the reader, never matched to a device.
+function english(tag, find) {
+  if (tag.split('-')[0].toLowerCase() !== 'en') return undefined;
+  const gb = find('en-GB');
+  if (!gb) return undefined;
+  return (subtags(tag).region === 'US' && find('en-US')) || gb;
+}
+
 function matchDevice(list) {
   const find = (code) => list.find(l => l.code.toLowerCase() === String(code).toLowerCase());
   for (const tag of deviceTags()) {
+    const en = english(tag, find);
+    if (en) return en;
     const exact = find(tag);
     if (exact) return exact;
     const lang = tag.split('-')[0].toLowerCase();
