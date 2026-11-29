@@ -56,6 +56,19 @@ function closest(tag, lang, list) {
 // (fil, fil-PH) is the standard form of Tagalog, which the site has as tl.
 const ALIASES = { no: 'nb', fil: 'tl' };
 
+// Languages whose main variant is in their own script but whose readers mostly
+// read Latin letters day to day: a device asking for the language without
+// naming a script (su, su-ID, cia) gets the Latin variant. The script variant
+// stays first in the language dialog, and a device that names it (su-Sund)
+// still gets it.
+const LATIN_FIRST = { su: 'su-Latn', cia: 'cia-Latn' };
+
+function latinFirst(tag, lang, find) {
+  const latin = LATIN_FIRST[lang];
+  if (!latin || String(tag).split('-').slice(1).some((s) => /^[a-z]{4}$/i.test(s))) return undefined;
+  return find(latin);
+}
+
 function deviceTags() {
   const tags = navigator.languages && navigator.languages.length
     ? navigator.languages
@@ -90,9 +103,11 @@ function matchDevice(list) {
   for (const tag of deviceTags()) {
     const en = english(tag, find);
     if (en) return en;
+    const lang = tag.split('-')[0].toLowerCase();
+    const latin = latinFirst(tag, lang, find);
+    if (latin) return latin;
     const exact = find(tag);
     if (exact) return exact;
-    const lang = tag.split('-')[0].toLowerCase();
     const base = find(lang);
     if (base) return base;
     const sibling = closest(tag, lang, list);

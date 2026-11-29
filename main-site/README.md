@@ -132,7 +132,7 @@ switches to that layout.
 ## Languages
 
 Every word on the site is in a language file, and a button next to the theme
-button in the header picks the language. There are 98, listed in
+button in the header picks the language. There are 110, listed in
 `assets/i18n/locales.js`, with British English as the source and default.
 They include English (US), Pirate, uwu, Singlish (`en-SINGLISH`), Braille
 and Morse code, Taglish (`tl-TAGLISH`) beside Tagalog, Naijá
@@ -140,7 +140,7 @@ and Morse code, Taglish (`tl-TAGLISH`) beside Tagalog, Naijá
 (`-Latn`) of every language not written in Latin letters (Arabic's is
 Arabizi, Hebrew's `he-Latn`, and Persian's Finglish, `fa-Latn`), Palestinian Arabic (`ar-PS`, written as
 spoken, with its own Arabizi, `ar-Latn-PS`) beside Modern Standard Arabic, Malay in Jawi (`ms-Arab`) beside Malay in Latin
-letters, Cia-Cia in Hangul (`cia`) beside Cia-Cia in Latin letters (`cia-Latn`), and Plains Cree in syllabics (`crk`) beside Plains Cree in Latin letters (`crk-Latn`). Arabic, Hebrew, Jawi, Persian (`fa`, Farsi) and Dhivehi are written right to left (see
+letters, Cia-Cia in Hangul (`cia`) beside Cia-Cia in Latin letters (`cia-Latn`), Plains Cree in syllabics (`crk`) beside Plains Cree in Latin letters (`crk-Latn`), Cherokee in its syllabary (`chr`) with its romanisation (`chr-Latn`), Sundanese in Aksara Sunda (`su`) beside Sundanese in Latin letters (`su-Latn`), Old Irish in Ogham (`sga`) beside Old Irish in Latin letters (`sga-Latn`), Turkish (`tr`) beside Turkish in Armenian letters as printed before 1928 (`tr-Armn`, Armeno-Turkish), and Rusyn (`rue`, Carpathian) with Pannonian Rusyn (`rue-RS`, Vojvodina) and a romanisation of each (`rue-Latn`, `rue-Latn-RS`). Arabic, Hebrew, Jawi, Persian (`fa`, Farsi) and Dhivehi are written right to left (see
 Right-to-left languages below). The language dialog lists them in alphabetical order. The
 setup is the one the GFTV sister sites use, from `../docs/i18n-retrofit-spec.md`.
 
@@ -174,6 +174,27 @@ after changing any Cree wording (`python tools/make-cree-syllabics.py`).
 Write the Cree in lower case: a word with a capital letter, or with a letter
 SRO does not have, is kept in Latin letters, which is how brand names and
 English loanwords stay as they are.
+
+Five more pairs work the same way: one file by hand, the other written from
+it by a script in `../tools/`, which keeps brand names, web addresses and
+`{placeholders}` as they are. Run the script after changing the hand-written
+file:
+
+| Pair | Written by hand | Written by | How |
+| --- | --- | --- | --- |
+| Cherokee, ᏣᎳᎩ (`chr`) and Tsalagi (Romanised) (`chr-Latn`) | `chr-Latn.json` | `make-cherokee.py` | A syllable of the romanisation for each character of Sequoyah's syllabary (osiyo is ᎣᏏᏲ). The script reads each word back and stops if it does not match, and lists any lower case word it could not write, so a typo is not left in Latin letters unnoticed. |
+| Sundanese, ᮘᮞ ᮞᮥᮔ᮪ᮓ (`su`) and Basa Sunda (Latin) (`su-Latn`) | `su-Latn.json` | `make-sundanese.py` | Standard Aksara Sunda: vowel signs, the pamaéh ᮪ on a silent consonant, ᮀ ᮁ ᮂ for a final ng, r and h, ᮢ ᮣ ᮡ for r, l and y after a consonant. |
+| Old Irish, ᚛ᚌᚑᚔᚇᚓᚂᚉ᚜ (`sga`) and Goídelc (Latin) (`sga-Latn`) | `sga-Latn.json` | `make-ogham.py` | Letter for letter, without length marks; words a space mark apart, each run framed by the feather marks ᚛ ᚜. |
+| Русиньскый (`rue`) and Rusyn'skŷj (Romanised) (`rue-Latn`); Руски (Войводина) (`rue-RS`) and Ruski (Romanised) (`rue-Latn-RS`) | `rue.json`, `rue-RS.json` | `make-rusyn-latin.py` | Carpathian Rusyn in the Prešov standard, and Pannonian Rusyn, the separate standard of Vojvodina, as a regional variant in the same row. Both romanised letter for letter with Slovak-style letters (č š ž, ch for х, ŷ for ы, ' for ь; Pannonian и is i). The script stops on a word that mixes Cyrillic and Latin letters. |
+| Türkçe (`tr`) and Armeno-Turkish, Թիւրքչէ (Հայատառ) (`tr-Armn`) | `tr.json` | `make-armeno-turkish.py` | The Armenian alphabet with its Western Armenian values, as Armenian presses printed Turkish before 1928 (b պ, d տ, k ք, ç չ, ı ը, ö էօ, ü իւ; Efkâr is Էֆքեար). |
+
+**Wording that still needs a native speaker.** The Cherokee (`chr-Latn.json`),
+Cia-Cia (`cia-Latn.json`) and Old Irish (`sga-Latn.json`) wording is a best
+attempt that no speaker has checked yet, Cherokee least sure of all; Plains
+Cree (`crk-Latn.json`), Sundanese (`su-Latn.json`) and Carpathian Rusyn (`rue.json`) are
+closer but worth a read too; Pannonian Rusyn (`rue-RS.json`) needs it more. The scripts these files are turned into follow fixed rules, so a
+reviewer only edits the hand-written file and runs its tool again. Take a
+language off this list once someone who speaks it has been through it.
 
 ### The files
 
@@ -243,7 +264,11 @@ the base language (`pt`), then the closest site language sharing that base:
 Traditional Chinese, like `zh-TW` and `zh-HK`; the same writing system counts
 first, then the same region, then the order in `locales.js`). Plain Norwegian
 (`no`, `no-NO`) counts as Bokmål, `nb`, as browsers treat it; Nynorsk is `nn`, and Filipino (`fil`, `fil-PH`) counts as Tagalog, `tl`.
-Such aliases are in `ALIASES` in `assets/i18n/i18n.js`. English has a rule
+Such aliases are in `ALIASES` in `assets/i18n/i18n.js`. Sundanese and Cia-Cia
+are main-listed in their own scripts, but their readers mostly read Latin
+letters, so a device asking for `su` or `cia` without naming a script gets
+`su-Latn` or `cia-Latn` (`LATIN_FIRST` in the same file); one that names the
+script (`su-Sund`) gets the script. English has a rule
 of its own, checked first (`english()` in the same file): American English
 (`en-US`, or any English tag with the region `US`) gets `en-US`, and every
 other English (`en`, `en-AU`, `en-SG`, `en-IN` and so on) gets `en-GB`. The
@@ -323,7 +348,12 @@ Proxima Nova), with more line height for its stacked letters; and English
 (`assets/fonts/NotoSansSymbols2-Braille.woff2`, the braille block only, 6 KB).
 Plains Cree's syllabics are set the same way in Noto Sans Canadian Aboriginal
 (`assets/fonts/NotoSansCanadianAboriginal-Variable.woff2`, syllabics only,
-67 KB), fetched only on Plains Cree. All are SIL OFL, licences beside them.
+67 KB), fetched only on Plains Cree; Sundanese in Noto Sans Sundanese
+(`assets/fonts/NotoSansSundanese-Variable.woff2`, 9 KB) and Old Irish's Ogham
+in Noto Sans Ogham (`assets/fonts/NotoSansOgham-Regular.woff2`, 4 KB), each
+fetched only on its language, since few devices have either script. Cherokee
+and Armenian need no font of their own: Windows, Apple devices and Android all
+have them. All are SIL OFL, licences beside them.
 
 Brand names stay in Latin letters inside right-to-left text, and the
 browser places them correctly. One thing it cannot place: a Latin run that

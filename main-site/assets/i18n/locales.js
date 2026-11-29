@@ -40,6 +40,21 @@
 // tools/make-cree-syllabics.py writes crk.json from it, so run it again after
 // changing any Cree wording.
 //
+// Four more pairs are written the same way, one file by hand and the other by
+// a script in tools/ (run it again after changing the hand-written file):
+// Cherokee (chr, in Sequoyah's syllabary) from its romanisation, chr-Latn,
+// "Tsalagi (Romanised)", by make-cherokee.py; Sundanese (su, in Aksara Sunda)
+// from su-Latn, "Basa Sunda (Latin)", by make-sundanese.py; Old Irish (sga, in
+// Ogham) from sga-Latn, "Goídelc (Latin)", by make-ogham.py; and Turkish in
+// Armenian letters as printed before 1928 (tr-Armn, Armeno-Turkish) from
+// Turkish (tr), by make-armeno-turkish.py. Turkish is the one main variant
+// here written in Latin letters, so tr-Armn takes its script's tag instead.
+// Rusyn (rue, Carpathian Rusyn in the Prešov standard) is written by hand in
+// Cyrillic, and its romanised variant (rue-Latn) by make-rusyn-latin.py.
+// Pannonian Rusyn (rue-RS, the separate standard of Vojvodina in Serbia) is a
+// regional variant in the same row, with its own romanised variant
+// (rue-Latn-RS), written by the same script.
+//
 // Arabic comes as Modern Standard Arabic (ar) and as Palestinian Arabic
 // (ar-PS, the spoken Levantine of Palestine), which share the العربية row.
 // Malay also comes in Jawi, its Arabic-script spelling (ms-Arab), which
@@ -125,6 +140,14 @@ import cia from './cia.json' with { type: 'json' };
 import ciaLatn from './cia-Latn.json' with { type: 'json' };
 import crk from './crk.json' with { type: 'json' };
 import crkLatn from './crk-Latn.json' with { type: 'json' };
+import chr from './chr.json' with { type: 'json' };
+import chrLatn from './chr-Latn.json' with { type: 'json' };
+import su from './su.json' with { type: 'json' };
+import suLatn from './su-Latn.json' with { type: 'json' };
+import tr from './tr.json' with { type: 'json' };
+import trArmn from './tr-Armn.json' with { type: 'json' };
+import sga from './sga.json' with { type: 'json' };
+import sgaLatn from './sga-Latn.json' with { type: 'json' };
 import koKR from './ko-KR.json' with { type: 'json' };
 import koKP from './ko-KP.json' with { type: 'json' };
 import koLatnKR from './ko-Latn-KR.json' with { type: 'json' };
@@ -135,6 +158,10 @@ import ru from './ru.json' with { type: 'json' };
 import ruLatn from './ru-Latn.json' with { type: 'json' };
 import uk from './uk.json' with { type: 'json' };
 import ukLatn from './uk-Latn.json' with { type: 'json' };
+import rue from './rue.json' with { type: 'json' };
+import rueLatn from './rue-Latn.json' with { type: 'json' };
+import rueRS from './rue-RS.json' with { type: 'json' };
+import rueLatnRS from './rue-Latn-RS.json' with { type: 'json' };
 import ptPT from './pt-PT.json' with { type: 'json' };
 import da from './da.json' with { type: 'json' };
 import nb from './nb.json' with { type: 'json' };
@@ -227,6 +254,14 @@ export const locales = {
   'cia-Latn': ciaLatn,
   'crk': crk,
   'crk-Latn': crkLatn,
+  'chr': chr,
+  'chr-Latn': chrLatn,
+  'su': su,
+  'su-Latn': suLatn,
+  'tr': tr,
+  'tr-Armn': trArmn,
+  'sga': sga,
+  'sga-Latn': sgaLatn,
   'ko-KR': koKR,
   'ko-KP': koKP,
   'ko-Latn-KR': koLatnKR,
@@ -237,6 +272,10 @@ export const locales = {
   'ru-Latn': ruLatn,
   'uk': uk,
   'uk-Latn': ukLatn,
+  'rue': rue,
+  'rue-Latn': rueLatn,
+  'rue-RS': rueRS,
+  'rue-Latn-RS': rueLatnRS,
   'pt-PT': ptPT,
   'da': da,
   'nb': nb,
@@ -328,6 +367,14 @@ export const registry = [
   { code: 'cia-Latn', name: 'Bahasa Cia-Cia (Latin)', dir: 'ltr', en: ['Cia-Cia', 'Ciacia', 'Butonese', 'South Buton', 'Buton', 'Baubau', 'Latin script'], regions: ['ID'] },
   { code: 'crk', name: 'ᓀᐦᐃᔭᐍᐏᐣ', dir: 'ltr', en: ['Plains Cree', 'Cree', 'Nehiyawewin', 'Nêhiyawêwin', 'Y-dialect Cree', 'Cree syllabics', 'Canadian Aboriginal syllabics', 'Syllabics'], regions: ['CA', 'US'] },
   { code: 'crk-Latn', name: 'Nêhiyawêwin (Latin)', dir: 'ltr', en: ['Plains Cree', 'Cree', 'Nehiyawewin', 'Y-dialect Cree', 'SRO', 'Standard Roman Orthography', 'Romanised Cree', 'Romanized Cree'], regions: ['CA', 'US'] },
+  { code: 'chr', name: 'ᏣᎳᎩ', dir: 'ltr', en: ['Cherokee', 'Tsalagi', 'Cherokee syllabary', 'Sequoyah'], regions: ['US'] },
+  { code: 'chr-Latn', name: 'Tsalagi (Romanised)', dir: 'ltr', en: ['Cherokee', 'Tsalagi', 'Romanised Cherokee', 'Romanized Cherokee'], regions: ['US'] },
+  { code: 'su', name: 'ᮘᮞ ᮞᮥᮔ᮪ᮓ', dir: 'ltr', en: ['Sundanese', 'Sunda', 'Aksara Sunda', 'Sundanese script', 'West Java'], regions: ['ID'] },
+  { code: 'su-Latn', name: 'Basa Sunda (Latin)', dir: 'ltr', en: ['Sundanese', 'Sunda', 'West Java'], regions: ['ID'] },
+  { code: 'tr', name: 'Türkçe', dir: 'ltr', en: 'Turkish', regions: ['TR', 'CY'] },
+  { code: 'tr-Armn', name: 'Թիւրքչէ (Հայատառ)', dir: 'ltr', en: ['Turkish', 'Armeno-Turkish', 'Armenian Turkish', 'Turkish in Armenian script', 'Hayatar', 'Ottoman Turkish'], regions: ['TR'] },
+  { code: 'sga', name: '᚛ᚌᚑᚔᚇᚓᚂᚉ᚜', dir: 'ltr', en: ['Old Irish', 'Old Gaelic', 'Ogham', 'Ogam', 'Goidelic'], regions: ['IE'] },
+  { code: 'sga-Latn', name: 'Goídelc (Latin)', dir: 'ltr', en: ['Old Irish', 'Old Gaelic', 'Goidelc'], regions: ['IE'] },
   { code: 'ko-KR', name: '한국어 (대한민국)', dir: 'ltr', en: ['Korean', 'South Korean'] },
   { code: 'ko-KP', name: '조선말 (조선)', dir: 'ltr', en: ['Korean', 'North Korean'] },
   { code: 'ko-Latn-KR', name: 'Hangugeo (Romanised)', dir: 'ltr', en: ['Korean', 'South Korean', 'Revised Romanisation', 'Romanised Korean', 'Romanized Korean'] },
@@ -338,6 +385,10 @@ export const registry = [
   { code: 'ru-Latn', name: 'Russkiy (Romanised)', dir: 'ltr', en: ['Russian', 'Translit', 'Romanised Russian', 'Romanized Russian'] },
   { code: 'uk', name: 'Українська', dir: 'ltr', en: 'Ukrainian' },
   { code: 'uk-Latn', name: 'Ukrainska (Romanised)', dir: 'ltr', en: ['Ukrainian', 'Romanised Ukrainian', 'Romanized Ukrainian'] },
+  { code: 'rue', name: 'Русиньскый', dir: 'ltr', en: ['Rusyn', 'Carpathian Rusyn', 'Carpatho-Rusyn', 'Ruthenian', 'Lemko'], regions: ['SK', 'UA', 'PL', 'HU', 'RS'] },
+  { code: 'rue-Latn', name: "Rusyn'skŷj (Romanised)", dir: 'ltr', en: ['Rusyn', 'Carpathian Rusyn', 'Carpatho-Rusyn', 'Ruthenian', 'Lemko', 'Romanised Rusyn', 'Romanized Rusyn'], regions: ['SK', 'UA', 'PL', 'HU', 'RS'] },
+  { code: 'rue-RS', name: 'Руски (Войводина)', dir: 'ltr', en: ['Rusyn', 'Pannonian Rusyn', 'Vojvodina Rusyn', 'Bačka Rusyn', 'Ruthenian', 'Vojvodina'], regions: ['RS', 'HR'] },
+  { code: 'rue-Latn-RS', name: 'Ruski (Romanised)', dir: 'ltr', en: ['Rusyn', 'Pannonian Rusyn', 'Vojvodina Rusyn', 'Bačka Rusyn', 'Ruthenian', 'Vojvodina', 'Romanised Rusyn', 'Romanized Rusyn'], regions: ['RS', 'HR'] },
   { code: 'pt-PT', name: 'Português (Portugal)', dir: 'ltr', en: ['Portuguese', 'European Portuguese'] },
   { code: 'da', name: 'Dansk', dir: 'ltr', en: 'Danish' },
   { code: 'nb', name: 'Norsk bokmål', dir: 'ltr', en: ['Norwegian', 'Norwegian Bokmål'] },

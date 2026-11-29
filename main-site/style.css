@@ -169,6 +169,43 @@ html[lang="crk"] {
     'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
+/* Sundanese: Noto Sans Sundanese, for Aksara Sunda only (Latin stays in
+   Proxima Nova). Most devices have no Sundanese font at all, so it is self
+   hosted: its Sundanese subset, one variable file for every weight
+   (assets/fonts/NotoSansSundanese-Variable.woff2, 9 KB, SIL OFL, licence
+   beside it), fetched only on Sundanese. */
+@font-face {
+  font-family: 'Noto Sans Sundanese';
+  src: url('/assets/fonts/NotoSansSundanese-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+1B80-1BBF, U+1CC0-1CC7, U+200C-200D, U+2010, U+25CC;
+}
+html[lang="su"] {
+  --font: 'Proxima Nova', 'Noto Sans Sundanese', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Old Irish: Noto Sans Ogham, for the Ogham letters only (Latin stays in
+   Proxima Nova). Few devices have Ogham, so it is self hosted (assets/fonts/
+   NotoSansOgham-Regular.woff2, 4 KB, one weight, SIL OFL, licence beside it),
+   fetched only on Old Irish. Ogham's stem line runs through every letter and
+   the space mark, so bold would only thicken it: no faux bold. */
+@font-face {
+  font-family: 'Noto Sans Ogham';
+  src: url('/assets/fonts/NotoSansOgham-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+1680-169C;
+}
+html[lang="sga"] {
+  --font: 'Proxima Nova', 'Noto Sans Ogham', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+}
+
 /* Cia-Cia in Hangul: browsers may break a line between any two Hangul
    syllables, but Cia-Cia puts spaces between its words, so lines break only
    there (보우 stays whole). Hangul needs no font of its own. */

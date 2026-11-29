@@ -20,6 +20,7 @@ site banner and update bar.
 | `tools/make-braille-morse.py` | Writes English (Braille) and English (Morse code), `main-site/assets/i18n/en-Brai.json` and `en-MORSE.json`, from British English, `en-GB.json`. Run it again after changing any English wording: `python tools/make-braille-morse.py`. Needs only Python 3. |
 | `tools/make-cia-hangul.py` | Writes Cia-Cia in Hangul, `main-site/assets/i18n/cia.json`, from Cia-Cia in Latin letters, `cia-Latn.json`. Run it again after changing any Cia-Cia wording: `python tools/make-cia-hangul.py`. Needs only Python 3. |
 | `tools/make-cree-syllabics.py` | Writes Plains Cree in syllabics, `main-site/assets/i18n/crk.json`, from Plains Cree in the Standard Roman Orthography, `crk-Latn.json`. Run it again after changing any Cree wording: `python tools/make-cree-syllabics.py`. Needs only Python 3. |
+| `tools/make-cherokee.py`, `make-sundanese.py`, `make-ogham.py`, `make-armeno-turkish.py`, `make-rusyn-latin.py` | Write Cherokee in the syllabary (`chr.json`), Sundanese in Aksara Sunda (`su.json`), Old Irish in Ogham (`sga.json`), Armeno-Turkish (`tr-Armn.json`) and romanised Rusyn (`rue-Latn.json`, `rue-Latn-RS.json`) from the hand-written `chr-Latn.json`, `su-Latn.json`, `sga-Latn.json`, `tr.json`, `rue.json` and `rue-RS.json`. Run the one for a language after changing its wording. Need only Python 3. |
 | `docs/` | The GFTV specs this site follows: theme, official banner, update bar, Proxima Nova. |
 
 ## Deploying
