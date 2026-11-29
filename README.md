@@ -18,6 +18,8 @@ site banner and update bar.
 | `tools/photos.py` | Adds a photo to the gallery, and re-reads photo sizes. |
 | `tools/make-hewwo.py` | Makes the English (uwu) card front, `main-site/assets/12Ann Front uwu.png`, from the printed one: "Hello!" becomes "Hewwo!" (the card's own H, e, o and !, with each w in Montserrat). Run again if the card artwork changes: `python tools/make-hewwo.py "main-site/assets/12Ann Front.png" Montserrat[wght].ttf "main-site/assets/12Ann Front uwu.png"`, with Montserrat from Google Fonts. |
 | `tools/make-braille-morse.py` | Writes English (Braille) and English (Morse code), `main-site/assets/i18n/en-Brai.json` and `en-MORSE.json`, from British English, `en-GB.json`. Run it again after changing any English wording: `python tools/make-braille-morse.py`. Needs only Python 3. |
+| `tools/make-cia-hangul.py` | Writes Cia-Cia in Hangul, `main-site/assets/i18n/cia.json`, from Cia-Cia in Latin letters, `cia-Latn.json`. Run it again after changing any Cia-Cia wording: `python tools/make-cia-hangul.py`. Needs only Python 3. |
+| `tools/make-cree-syllabics.py` | Writes Plains Cree in syllabics, `main-site/assets/i18n/crk.json`, from Plains Cree in the Standard Roman Orthography, `crk-Latn.json`. Run it again after changing any Cree wording: `python tools/make-cree-syllabics.py`. Needs only Python 3. |
 | `docs/` | The GFTV specs this site follows: theme, official banner, update bar, Proxima Nova. |
 
 ## Deploying

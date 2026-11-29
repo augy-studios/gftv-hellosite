@@ -132,15 +132,15 @@ switches to that layout.
 ## Languages
 
 Every word on the site is in a language file, and a button next to the theme
-button in the header picks the language. There are 94, listed in
+button in the header picks the language. There are 98, listed in
 `assets/i18n/locales.js`, with British English as the source and default.
 They include English (US), Pirate, uwu, Singlish (`en-SINGLISH`), Braille
 and Morse code, Taglish (`tl-TAGLISH`) beside Tagalog, Naijá
 (Nigerian) Pidgin, Latin, a romanised variant
 (`-Latn`) of every language not written in Latin letters (Arabic's is
 Arabizi, Hebrew's `he-Latn`, and Persian's Finglish, `fa-Latn`), Palestinian Arabic (`ar-PS`, written as
-spoken, with its own Arabizi, `ar-Latn-PS`) beside Modern Standard Arabic, and Malay in Jawi (`ms-Arab`) beside Malay in Latin
-letters. Arabic, Hebrew, Jawi, Persian (`fa`, Farsi) and Dhivehi are written right to left (see
+spoken, with its own Arabizi, `ar-Latn-PS`) beside Modern Standard Arabic, Malay in Jawi (`ms-Arab`) beside Malay in Latin
+letters, Cia-Cia in Hangul (`cia`) beside Cia-Cia in Latin letters (`cia-Latn`), and Plains Cree in syllabics (`crk`) beside Plains Cree in Latin letters (`crk-Latn`). Arabic, Hebrew, Jawi, Persian (`fa`, Farsi) and Dhivehi are written right to left (see
 Right-to-left languages below). The language dialog lists them in alphabetical order. The
 setup is the one the GFTV sister sites use, from `../docs/i18n-retrofit-spec.md`.
 
@@ -151,6 +151,29 @@ Neither is translated by hand: `../tools/make-braille-morse.py` writes both
 from `en-GB.json`, so run it after changing any English wording
 (`python tools/make-braille-morse.py`, from the repository root). They show
 as two more variants in the English row.
+
+Cia-Cia, the language of southern Buton in Indonesia, is written in Hangul
+(`cia`, 바하사 찌아찌아), as Baubau's schools have taught it since 2009, and in
+Latin letters (`cia-Latn`, Bahasa Cia-Cia), which share a row. The Latin is
+Cia-Cia's own spelling, so it is named "(Latin)", not "(Romanised)". Only
+`cia-Latn.json` is written by hand: `../tools/make-cia-hangul.py` writes
+`cia.json` from it, so run it after changing any Cia-Cia wording
+(`python tools/make-cia-hangul.py`, from the repository root). It spells
+Hangul the way the Cia-Cia textbooks do (k t p c are ㄲ ㄸ ㅃ ㅉ, so Cia-Cia
+is 찌아찌아), keeps brand names in Latin letters, and has a short list of
+English loanwords (furry, browser) spelled in Hangul by hand. Hangul needs no
+font of its own: every device that shows Korean shows it.
+
+Plains Cree (nêhiyawêwin, of the Canadian prairies) is written in syllabics
+(`crk`, ᓀᐦᐃᔭᐍᐏᐣ) and in the Standard Roman Orthography, SRO (`crk-Latn`,
+Nêhiyawêwin (Latin)), which share a row, named "(Latin)" as Cia-Cia's is. Only
+`crk-Latn.json` is written by hand: `../tools/make-cree-syllabics.py` writes
+`crk.json` from it, letter for letter, in western syllabics (the w dot after
+the syllable, ᐦ for every h, ᕽ for a final hk, ᙮ for a full stop), so run it
+after changing any Cree wording (`python tools/make-cree-syllabics.py`).
+Write the Cree in lower case: a word with a capital letter, or with a letter
+SRO does not have, is kept in Latin letters, which is how brand names and
+English loanwords stay as they are.
 
 ### The files
 
@@ -298,7 +321,9 @@ KB rather than 730 KB for the variable file; bold is drawn from it, as for
 Proxima Nova), with more line height for its stacked letters; and English
 (Braille)'s cells in Noto Sans Symbols 2
 (`assets/fonts/NotoSansSymbols2-Braille.woff2`, the braille block only, 6 KB).
-All are SIL OFL, licences beside them.
+Plains Cree's syllabics are set the same way in Noto Sans Canadian Aboriginal
+(`assets/fonts/NotoSansCanadianAboriginal-Variable.woff2`, syllabics only,
+67 KB), fetched only on Plains Cree. All are SIL OFL, licences beside them.
 
 Brand names stay in Latin letters inside right-to-left text, and the
 browser places them correctly. One thing it cannot place: a Latin run that

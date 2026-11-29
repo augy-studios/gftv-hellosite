@@ -148,6 +148,32 @@ html[lang="en-Brai"] {
   font-synthesis: none;
 }
 
+/* Plains Cree: Noto Sans Canadian Aboriginal, the same family as the Arabic
+   and Thaana above, for the syllabics only (Latin, such as GFTV and
+   HelloSpot, stays in Proxima Nova). Devices' own syllabics fonts range from
+   none to ones that differ a lot in shape, so it is self hosted: its
+   syllabics subset, one variable file for every weight
+   (assets/fonts/NotoSansCanadianAboriginal-Variable.woff2, 67 KB, SIL OFL,
+   licence beside it), fetched only on Plains Cree. */
+@font-face {
+  font-family: 'Noto Sans Canadian Aboriginal';
+  src: url('/assets/fonts/NotoSansCanadianAboriginal-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+02C7, U+02D8-02D9, U+02DB, U+0307, U+1400-167F, U+18B0-18F5, U+25CC,
+    U+11AB0-11ABF;
+}
+html[lang="crk"] {
+  --font: 'Proxima Nova', 'Noto Sans Canadian Aboriginal', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Cia-Cia in Hangul: browsers may break a line between any two Hangul
+   syllables, but Cia-Cia puts spaces between its words, so lines break only
+   there (보우 stays whole). Hangul needs no font of its own. */
+html[lang="cia"] { word-break: keep-all; }
+
 /* one block per colour theme x mode */
 :root[data-color-theme="classic"][data-mode="light"] {
   --brand: #ffffff;

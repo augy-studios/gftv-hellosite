@@ -27,6 +27,19 @@
 // English as Manila speaks it, in the Tagalog row. Naijá Pidgin (pcm, Nigerian Pidgin) is a language of
 // its own, not a variant of English, so it has its own row.
 //
+// Cia-Cia (cia), the language of southern Buton in Indonesia, is written in
+// Hangul, as Baubau's schools have taught it since 2009, and in Latin letters
+// (cia-Latn). The Latin is its own spelling, not a romanisation, so it is
+// named "(Latin)" rather than "(Romanised)". cia-Latn.json is the one written
+// by hand: tools/make-cia-hangul.py writes cia.json from it, so run it again
+// after changing any Cia-Cia wording.
+//
+// Plains Cree (crk, nêhiyawêwin, of the Canadian prairies) is written in
+// syllabics and in the Standard Roman Orthography (crk-Latn), named "(Latin)"
+// for the same reason. crk-Latn.json is the one written by hand:
+// tools/make-cree-syllabics.py writes crk.json from it, so run it again after
+// changing any Cree wording.
+//
 // Arabic comes as Modern Standard Arabic (ar) and as Palestinian Arabic
 // (ar-PS, the spoken Levantine of Palestine), which share the العربية row.
 // Malay also comes in Jawi, its Arabic-script spelling (ms-Arab), which
@@ -108,6 +121,10 @@ import he from './he.json' with { type: 'json' };
 import heLatn from './he-Latn.json' with { type: 'json' };
 import fa from './fa.json' with { type: 'json' };
 import faLatn from './fa-Latn.json' with { type: 'json' };
+import cia from './cia.json' with { type: 'json' };
+import ciaLatn from './cia-Latn.json' with { type: 'json' };
+import crk from './crk.json' with { type: 'json' };
+import crkLatn from './crk-Latn.json' with { type: 'json' };
 import koKR from './ko-KR.json' with { type: 'json' };
 import koKP from './ko-KP.json' with { type: 'json' };
 import koLatnKR from './ko-Latn-KR.json' with { type: 'json' };
@@ -206,6 +223,10 @@ export const locales = {
   'he-Latn': heLatn,
   'fa': fa,
   'fa-Latn': faLatn,
+  'cia': cia,
+  'cia-Latn': ciaLatn,
+  'crk': crk,
+  'crk-Latn': crkLatn,
   'ko-KR': koKR,
   'ko-KP': koKP,
   'ko-Latn-KR': koLatnKR,
@@ -303,6 +324,10 @@ export const registry = [
   { code: 'he-Latn', name: 'Ivrit (Romanised)', dir: 'ltr', en: ['Hebrew', 'Romanised Hebrew', 'Romanized Hebrew'] },
   { code: 'fa', name: 'فارسی', dir: 'rtl', en: ['Persian', 'Farsi', 'Iranian Persian', 'Dari'], regions: ['IR', 'AF'] },
   { code: 'fa-Latn', name: 'Farsi (Romanised)', dir: 'ltr', en: ['Persian', 'Farsi', 'Finglish', 'Pinglish', 'Romanised Persian', 'Romanized Persian', 'Romanised Farsi', 'Romanized Farsi'], regions: ['IR', 'AF'] },
+  { code: 'cia', name: '바하사 찌아찌아', dir: 'ltr', en: ['Cia-Cia', 'Ciacia', 'Cia-Cia Hangul', 'Butonese', 'South Buton', 'Buton', 'Baubau', 'Hangul'], regions: ['ID'] },
+  { code: 'cia-Latn', name: 'Bahasa Cia-Cia (Latin)', dir: 'ltr', en: ['Cia-Cia', 'Ciacia', 'Butonese', 'South Buton', 'Buton', 'Baubau', 'Latin script'], regions: ['ID'] },
+  { code: 'crk', name: 'ᓀᐦᐃᔭᐍᐏᐣ', dir: 'ltr', en: ['Plains Cree', 'Cree', 'Nehiyawewin', 'Nêhiyawêwin', 'Y-dialect Cree', 'Cree syllabics', 'Canadian Aboriginal syllabics', 'Syllabics'], regions: ['CA', 'US'] },
+  { code: 'crk-Latn', name: 'Nêhiyawêwin (Latin)', dir: 'ltr', en: ['Plains Cree', 'Cree', 'Nehiyawewin', 'Y-dialect Cree', 'SRO', 'Standard Roman Orthography', 'Romanised Cree', 'Romanized Cree'], regions: ['CA', 'US'] },
   { code: 'ko-KR', name: '한국어 (대한민국)', dir: 'ltr', en: ['Korean', 'South Korean'] },
   { code: 'ko-KP', name: '조선말 (조선)', dir: 'ltr', en: ['Korean', 'North Korean'] },
   { code: 'ko-Latn-KR', name: 'Hangugeo (Romanised)', dir: 'ltr', en: ['Korean', 'South Korean', 'Revised Romanisation', 'Romanised Korean', 'Romanized Korean'] },
