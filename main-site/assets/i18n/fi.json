@@ -70,6 +70,9 @@
   "dots.takagi": "Takagi milloin?",
   "dots.about": "Hetkinen, mikä GFTV on?",
   "dots.seeyou": "Nähdään seuraavassa HelloSpotissa!",
+  "links.label": "GFTV:n some ja linkit",
+  "links.join": "Liity GFTV:hen",
+  "links.join-cn": "Liity GFTV:hen (kiinaksi)",
 
   "notfound.title": "Tämä paikka on tyhjä",
   "notfound.lede": "Tuo osoite ei johda mihinkään tällä sivustolla.",

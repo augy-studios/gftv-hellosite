@@ -55,6 +55,27 @@ dot per chapter: passed chapters are ticked, the current one is ringed, the
 track between them fills as you scroll, and each dot is a link to its chapter
 that shows the chapter's name on hover or focus.
 
+Down the top left of the page, from just below the header, float GFTV's
+socials and links, each icon a glass circle of its own (the same glass as the
+cards, with no bar behind them). The icons are faint until one of them is
+hovered or has keyboard focus; then the whole column comes up to full
+strength. Touch screens, which cannot hover, show them stronger at rest (the top right in a right-to-left language, as
+the section dots move to the left there). The social platforms come first,
+ordered by how widely each platform is used in Asia, where GFTV's audience is
+(YouTube, Facebook, Instagram, the three Telegram channels, Bilibili, X,
+Spotify, LinkedIn, Bluesky, Patreon, Ko-fi, Barq!), then a rule, then GFTV's own links (the two Join forms,
+Careers@GFTV, PolicySpot, HelloEvents, FURST). Each link keeps GFTV's short
+address (`gftv.asia/...`, `yt.globalfurry.tv` and so on) where it has one. A
+link's name shows beside it on hover or focus. When the column is taller than
+the room below the header, it is cut off at the bottom of the screen and moves
+with the page instead of scrolling by itself: its first icon at the top of the
+page, its last at the bottom (`js/gftv-links.js`). The icons are one colour,
+the theme's text colour, like every other icon on the site: the theme allows
+no brand colours. Its names are brand and site names, the same in every
+language, and are written in `index.html`; only the Join links and the
+column's name for screen readers have words, which are in the language files
+(`links.*`).
+
 The site opens in the **Hello** colour theme (yellow), in light mode. Readers
 can switch to Classic, dark or time-based in the theme dialog.
 
@@ -91,10 +112,12 @@ switches to that layout.
 | `images/` | The flat HelloSmile (made by `../tools/make-icons.py`) and the manifest screenshots. |
 | `js/shapes-data.js` | The background shapes: where each one is, its kind, colour, size and depth. `js/scene/shapes.js` draws them in 3D, `js/backdrop-static.js` as still pictures. |
 | `js/section-dots.js` | The dots that stand in for the scroll bar. |
+| `js/gftv-links.js` | The column of GFTV's socials and links down the top left: keeps it below the header and moves it with the page when it does not fit. Its links are in `index.html`, ordered and explained in the comment above them. |
 | `js/liquid-glass.js` | Moves the shine on the liquid glass cards' edges with the scroll. |
 | `js/scene/paint.js` | The smudge on the line. |
 | `js/blob-images.js` | Shows pictures through `blob:` URLs, for the page and the 3D scene. |
 | `assets/i18n/` | The words of the site in each language, and the code that swaps them. See Languages below. |
+| `js/icons.js` | The site's icons: the line icons, and the one-colour brand marks of the GFTV links column (Simple Icons, CC0, and Barq!'s from barq.app). |
 | `js/chrome.js` | What every page shares: theme, icons, pictures, dialogs, the update bar, the sticky header, the share dialog. |
 | `js/share.js` | The "Share the page" button in the footer and its dialog: a QR code for hello.globalfurry.tv with the app icon (`HSP-512.png`) in the middle, to download, copy or share. Drawn like the GFTV Redirects Portal's QR codes: high error correction so the icon can cover the middle, dark on light in every theme (`--qr-bg`, `--qr-fg` in section 1 of `style.css`). It always encodes the live site's address, whichever address the page was opened at. |
 | `js/app.js` | The home page: the chrome, the photo list, and starting the scene. |

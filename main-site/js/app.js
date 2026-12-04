@@ -6,6 +6,7 @@ import { loadPhotos, renderPhotoList } from './photos.js';
 import { showStaticBackdrop } from './backdrop-static.js';
 import { initLiquidGlass } from './liquid-glass.js';
 import { initSectionDots } from './section-dots.js';
+import { initGftvLinks } from './gftv-links.js';
 
 // The static layout, for when the scene is off or cannot start: the same
 // content, with the background shapes as still pictures.
@@ -51,6 +52,7 @@ async function startScene(photos) {
 initChrome();
 initLiquidGlass();
 initSectionDots();
+initGftvLinks();
 if (document.documentElement.classList.contains('scene-off')) showStaticBackdrop();
 else pinHeroWhereItStarts();
 
