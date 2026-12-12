@@ -9,7 +9,7 @@ Analytics.
 
 ## The page
 
-`index.html` is one scrolling story in six chapters:
+`index.html` is one scrolling story in seven chapters:
 
 1. **The name card.** The card, drawn in 3D exactly over the picture in the
    page, with its smile drawn separately on top. The hero is pinned: as you
@@ -26,7 +26,24 @@ Analytics.
    you and gets eaten, while the caption goes from "Takagi when?" to "Takagi
    now." to "Takagi eaten."
 5. **Wait, what is GFTV?** From the About page on the GFTV blog.
-6. **See you at the next HelloSpot!** The line comes home as the smile. Once
+6. **Get your own OneLink, free.** An advert for OneLink GFTV
+   (links.gftv.asia), GFTV's own link-in-bio page, for readers who have no
+   links page yet, or who do not want to pay for features elsewhere: it is
+   free, with no paid tiers. The words and a "Choose your page name" field on
+   one side; on the other, a sample phone showing a OneLink page among flat
+   shapes in the four GFTV colours; six perks below. The field is a plain
+   form to `https://links.gftv.asia/register?slug=name`, which OneLink reads
+   as the name to claim, so it works without scripts; `vercel.json` lets the
+   form go there (`form-action`). `js/onelink.js` tidies the name as it is
+   typed, by OneLink's own rule (lower case, spaces to dashes, only a-z, 0-9
+   and dashes), and shows it live on the phone: in its address, as the page
+   name and as the page's QR code. While the field is empty, the phone's
+   address types out a few example names in turn, and the sample links and
+   perks rise into place as the chapter comes into view; with reduced motion
+   neither happens. The phone and its shapes are hidden from assistive
+   technology, as everything they say is in the words beside them. It names
+   no other link-in-bio service.
+7. **See you at the next HelloSpot!** The line comes home as the smile. Once
    the smile is whole it fades from the soft tint back to full strength, and
    the HelloSmile sticker (`assets/HelloSmile-V2.png`) fades in over it, its
    own smile exactly on the drawn one. Then the line's tail catches up with it,
@@ -112,6 +129,7 @@ switches to that layout.
 | `images/` | The flat HelloSmile (made by `../tools/make-icons.py`) and the manifest screenshots. |
 | `js/shapes-data.js` | The background shapes: where each one is, its kind, colour, size and depth. `js/scene/shapes.js` draws them in 3D, `js/backdrop-static.js` as still pictures. |
 | `js/section-dots.js` | The dots that stand in for the scroll bar. |
+| `js/onelink.js` | The OneLink GFTV chapter: tidies the name in its field, shows it on the sample phone with its QR code, types example names while the field is empty, and reveals the chapter as it comes into view. |
 | `js/gftv-links.js` | The column of GFTV's socials and links down the top left: keeps it below the header and moves it with the page when it does not fit. Its links are in `index.html`, ordered and explained in the comment above them. |
 | `js/liquid-glass.js` | Moves the shine on the liquid glass cards' edges with the scroll. |
 | `js/scene/paint.js` | The smudge on the line. |
@@ -142,6 +160,13 @@ switches to that layout.
   that moves round the edge with the scroll (`js/liquid-glass.js`). That is
   the only place a gradient is allowed; it was asked for, and stays on the
   edge of `.liquid`.
+- **No brand colours, with one logged exception.** The OneLink chapter uses
+  the four GFTV colours (the wordmark's red, yellow, green and blue, the same
+  as the background shapes) as flat fills: the sample phone's links, the
+  perks' icon discs and the shapes round the phone, with dark ink on them
+  (`--gftv-*` in section 1 of `style.css`). They are the same in every theme.
+  It was asked for, to make the advert lively; it is flat colour, never a
+  gradient, and stays in that chapter.
 - **No hardcoded colours** outside section 1 of `style.css`. The 3D scene reads
   the theme tokens too (`js/scene/colours.js`): the smile and the line are the
   text colour softened towards the page background, so they sit behind the
@@ -218,6 +243,17 @@ Cree (`crk-Latn.json`), Sundanese (`su-Latn.json`) and Carpathian Rusyn (`rue.js
 closer but worth a read too; Pannonian Rusyn (`rue-RS.json`) needs it more. The scripts these files are turned into follow fixed rules, so a
 reviewer only edits the hand-written file and runs its tool again. Take a
 language off this list once someone who speaks it has been through it.
+
+The OneLink chapter's wording (`onelink.*`, `dots.onelink`) was translated
+into every language in one pass and has not been read by speakers yet. Least
+sure, beyond the languages above: Manx (`gv`), Dzongkha (`dz`), Lao (`lo`),
+Burmese (`my`), Tetun (`tet`), both Rusyns and Malay in Jawi (`ms-Arab`).
+
+`onelink.claim-placeholder` is the example name in the OneLink field, which
+only takes a-z, 0-9 and dashes, so it is a plain word in every hand-written
+file (`namaanda`, `mingzi`). The languages written by the scripts in
+`../tools/` turn it into their own letters; `js/onelink.js` then shows
+`yourname` instead.
 
 ### The files
 

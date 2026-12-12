@@ -336,6 +336,22 @@ html[lang="cia"] { word-break: keep-all; }
    and mode, because scanners need it that way round. */
 :root { --qr-bg: #ffffff; --qr-fg: #000000; }
 
+/* The four GFTV colours, the red, yellow, green and blue of the wordmark,
+   as flat fills in the OneLink GFTV chapter (section 3, "7. OneLink"): the
+   sample phone's links, the perks' icons and the shapes round the phone. The
+   same colours as the background shapes (SHAPE_COLOURS in js/shapes-data.js),
+   and the same in every theme, as brand colours are. Logged in the README as
+   the theme's one other exception to "no brand colours". --gftv-ink is the
+   text and icons on them: dark on all four, which keeps every pair above
+   4.5:1. Never a gradient. */
+:root {
+  --gftv-red: #ff0000;
+  --gftv-yellow: #fedc00;
+  --gftv-green: #16ae1a;
+  --gftv-blue: #0090ff;
+  --gftv-ink: #141414;
+}
+
 /* The light caught by the liquid glass cards (.liquid): the slight shine
    along their edges. Bright on light pages, dimmer on dark ones, where full
    white would glare. */
@@ -1525,7 +1541,283 @@ body { position: relative; }
 .about-card h2 { margin-bottom: 0.25rem; }
 .link-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
 
-/* 6. outro: the line comes home as the smile */
+/* 6. OneLink GFTV: GFTV's free link-in-bio page (js/onelink.js). The words
+   and the claim form on one side, a sample phone on the other, among shapes
+   in the four GFTV colours; six perks below. Lively by colour and a little
+   motion, never a gradient: the colours are flat (--gftv-* in section 1). */
+.onelink-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 3rem;
+}
+.onelink-copy .lede { max-width: 34rem; }
+/* A sticker: the yellow of the wordmark, set at a slight angle. */
+.onelink-free {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--gftv-yellow);
+  color: var(--gftv-ink);
+  font-weight: 700;
+  box-shadow: var(--shadow) 0 6px 18px;
+  transform: rotate(-1.5deg);
+}
+[dir="rtl"] .onelink-free { transform: rotate(1.5deg); }
+.onelink-free svg { width: 20px; height: 20px; flex: none; }
+
+.onelink-claim {
+  margin-top: 1.5rem;
+  padding: 1.1rem;
+  max-width: 34rem;
+}
+.onelink-claim label { display: block; font-weight: 700; margin-bottom: 0.6rem; }
+/* The address, the name and the button read as one line: links.gftv.asia/name. */
+.onelink-field {
+  display: flex;
+  align-items: stretch;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow: hidden;
+  transition: border-color var(--motion) ease, box-shadow var(--motion) ease;
+}
+.onelink-field:focus-within {
+  border-color: var(--brand-dark);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-dark) 25%, transparent);
+}
+/* The address is always left to right, in every language. */
+.onelink-field { direction: ltr; }
+.onelink-prefix {
+  display: flex;
+  align-items: center;
+  padding-inline-start: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.onelink-field input {
+  flex: 1 1 auto;
+  min-width: 4rem;
+  padding: 0.7rem 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+}
+.onelink-field input::placeholder { color: var(--text-light); font-weight: 400; }
+/* The field's own ring is the whole field's, above. */
+.onelink-field input:focus-visible { outline: none; box-shadow: none; }
+.onelink-field .btn { border-radius: 0; flex: none; margin: 0; }
+.onelink-note { margin-top: 0.55rem; font-size: 0.875rem; color: var(--text-muted); }
+
+/* The sample phone, tilted, bobbing gently among the shapes. */
+.onelink-show {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.phone {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 17.5rem);
+  padding: 0.6rem;
+  border-radius: 2.4rem;
+  background: var(--text);
+  box-shadow: var(--shadow) 0 24px 48px, var(--shadow) 0 4px 12px;
+  transform: rotate(4deg);
+  animation: phone-bob 6s ease-in-out infinite;
+}
+[dir="rtl"] .phone { transform: rotate(-4deg); animation-name: phone-bob-rtl; }
+@keyframes phone-bob { 50% { transform: rotate(2.5deg) translateY(-10px); } }
+@keyframes phone-bob-rtl { 50% { transform: rotate(-2.5deg) translateY(-10px); } }
+.phone-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.9rem 0.9rem 1.1rem;
+  border-radius: 1.9rem;
+  background: var(--bg);
+  text-align: center;
+}
+.phone-url {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.phone-url svg { width: 12px; height: 12px; flex: none; }
+.phone-url b { color: var(--text); }
+.phone-url b.bump { animation: slug-bump 260ms ease; }
+@keyframes slug-bump { 40% { transform: scale(1.12); } }
+.phone-url b { display: inline-block; min-width: 1ch; }
+.phone-avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-top: 0.9rem;
+  border-radius: 50%;
+  border: 3px solid var(--gftv-yellow);
+  background: var(--gftv-yellow);
+}
+.phone-name {
+  margin-top: 0.45rem;
+  max-width: 100%;
+  font-size: 1.125rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.phone-bio { font-size: 0.8125rem; color: var(--text-muted); }
+.phone-links {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  margin-top: 0.85rem;
+}
+.phone-links li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: start;
+  box-shadow: color-mix(in srgb, var(--gftv-ink) 18%, transparent) 0 3px 0;
+}
+.phone-links svg { width: 16px; height: 16px; flex: none; }
+.phone-label {
+  margin-top: 0.85rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+[dir="rtl"] .phone-label { letter-spacing: 0; }
+.phone-cons {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+.phone-cons li {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.phone-qr { margin-top: 0.85rem; }
+.phone-qr canvas {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+
+/* The four colours, as fills with dark ink. */
+.tint-red { --tint: var(--gftv-red); }
+.tint-yellow { --tint: var(--gftv-yellow); }
+.tint-green { --tint: var(--gftv-green); }
+.tint-blue { --tint: var(--gftv-blue); }
+.phone-links li { background: var(--tint); color: var(--gftv-ink); }
+
+/* Shapes like the background's, but flat and full strength, round the phone,
+   each drifting and turning on its own. */
+.confetti {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  animation: confetti-float 7s ease-in-out infinite;
+}
+@keyframes confetti-float {
+  50% { translate: 0 -14px; rotate: 18deg; }
+}
+.confetti-1 { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--gftv-red); inset-block-start: 6%; inset-inline-start: 6%; }
+.confetti-2 { width: 4.5rem; height: 2.25rem; border-radius: 4.5rem 4.5rem 0 0; background: var(--gftv-blue); inset-block-start: 14%; inset-inline-end: 2%; animation-delay: -2s; animation-duration: 8s; }
+.confetti-3 { width: 2.75rem; height: 2.75rem; border-start-end-radius: 100%; background: var(--gftv-green); inset-block-end: 12%; inset-inline-start: 2%; animation-delay: -4s; }
+.confetti-4 { width: 2.25rem; height: 2.25rem; border-radius: 4px; background: var(--gftv-yellow); inset-block-end: 6%; inset-inline-end: 10%; rotate: 20deg; animation-delay: -1s; animation-duration: 9s; }
+.confetti-5 { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--gftv-yellow); inset-block-start: 46%; inset-inline-start: 0; animation-delay: -3s; animation-duration: 6s; }
+.confetti-6 { width: 1.6rem; height: 1.6rem; border-radius: 3px; background: var(--gftv-red); inset-block-start: 52%; inset-inline-end: 0; rotate: -15deg; animation-delay: -5s; }
+
+/* The perks: six cards, each with its icon on a disc of one of the colours. */
+.onelink-perks {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+.perk { padding: 1.35rem; transition: transform var(--motion) ease; }
+.perk:hover { transform: translateY(-4px); }
+.perk-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.8rem;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--gftv-ink);
+}
+.perk-icon svg { width: 22px; height: 22px; }
+.perk h3 { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.3rem; }
+.perk p { color: var(--text-muted); }
+.onelink-more { margin-top: 2rem; text-align: center; }
+
+/* Rising into place as the chapter comes into view: set up only by the
+   script (.onelink-ready), so without it nothing is ever hidden. */
+.onelink-ready :is(.phone-links li, .perk, .onelink-free) {
+  transition: opacity 500ms ease, translate 500ms cubic-bezier(0.2, 0.9, 0.3, 1.3), transform var(--motion) ease;
+}
+.onelink-ready:not(.onelink-in) :is(.phone-links li, .perk) { opacity: 0; translate: 0 18px; }
+.onelink-ready:not(.onelink-in) .onelink-free { opacity: 0; translate: 0 10px; }
+.onelink-in .phone-links li:nth-child(2), .onelink-in .perk:nth-child(2) { transition-delay: 90ms; }
+.onelink-in .phone-links li:nth-child(3), .onelink-in .perk:nth-child(3) { transition-delay: 180ms; }
+.onelink-in .phone-links li:nth-child(4), .onelink-in .perk:nth-child(4) { transition-delay: 270ms; }
+.onelink-in .perk:nth-child(5) { transition-delay: 360ms; }
+.onelink-in .perk:nth-child(6) { transition-delay: 450ms; }
+.onelink-in .onelink-free { transition-delay: 200ms; }
+/* The hover lift is immediate, whatever the reveal's delay was. */
+.onelink-in .perk:hover { transition-delay: 0ms; }
+
+@media (max-width: 900px) {
+  .onelink-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .onelink-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .onelink-copy { text-align: center; }
+  .onelink-copy .lede, .onelink-claim { margin-inline: auto; }
+  .onelink-claim { text-align: start; }
+}
+@media (max-width: 560px) {
+  .onelink-perks { grid-template-columns: 1fr; }
+  /* The button drops below the name on a narrow screen. */
+  .onelink-field { flex-wrap: wrap; }
+  .onelink-field .btn { flex: 1 1 100%; justify-content: center; }
+  .onelink-prefix { font-size: 0.875rem; }
+}
+
+/* 7. outro: the line comes home as the smile */
 .outro {
   display: flex;
   flex-direction: column;
