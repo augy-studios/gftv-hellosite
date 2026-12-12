@@ -10,15 +10,19 @@
 //   page's name, and as the page's QR code, drawn with the same encoder and
 //   colours as the share dialog (js/share.js).
 // - While the field is empty and nobody is in it, the phone's address types
-//   out a few example names in turn, so the chapter is never quite still.
-//   Not with reduced motion.
+//   out the GFTV team's own page names in turn, so the chapter is never
+//   quite still. Not with reduced motion.
 // - The chapter's sample links and perks rise into place once it comes into
 //   view (.onelink-in in style.css). Without scripts, nothing is hidden.
 
 import { t, onChange } from '../assets/i18n/i18n.js';
 
-// Brand-neutral example names, the same in every language.
-const EXAMPLES = ['mika', 'ramen-fox', 'pixelpaws', 'starlight-wolf', 'hello-kitsune'];
+// Example names: the GFTV team's own OneLink pages, the same in every
+// language.
+const EXAMPLES = [
+  'augy', 'bunbundmn', 'darkblizz', 'hoar', 'jibby', 'kaih',
+  'kat', 'patihjantung', 'pawsry', 'sylveonzav25', 'thebrunofoxy',
+];
 const TYPE_MS = 90;
 const HOLD_MS = 1800;
 const QR_CELL = 4;

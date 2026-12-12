@@ -38,8 +38,8 @@ Analytics.
    typed, by OneLink's own rule (lower case, spaces to dashes, only a-z, 0-9
    and dashes), and shows it live on the phone: in its address, as the page
    name and as the page's QR code. While the field is empty, the phone's
-   address types out a few example names in turn, and the sample links and
-   perks rise into place as the chapter comes into view; with reduced motion
+   address types out the GFTV team's own page names in turn, and the sample
+   links and perks rise into place as the chapter comes into view; with reduced motion
    neither happens. The phone and its shapes are hidden from assistive
    technology, as everything they say is in the words beside them. It names
    no other link-in-bio service.
@@ -129,7 +129,7 @@ switches to that layout.
 | `images/` | The flat HelloSmile (made by `../tools/make-icons.py`) and the manifest screenshots. |
 | `js/shapes-data.js` | The background shapes: where each one is, its kind, colour, size and depth. `js/scene/shapes.js` draws them in 3D, `js/backdrop-static.js` as still pictures. |
 | `js/section-dots.js` | The dots that stand in for the scroll bar. |
-| `js/onelink.js` | The OneLink GFTV chapter: tidies the name in its field, shows it on the sample phone with its QR code, types example names while the field is empty, and reveals the chapter as it comes into view. |
+| `js/onelink.js` | The OneLink GFTV chapter: tidies the name in its field, shows it on the sample phone with its QR code, types the GFTV team's page names while the field is empty, and reveals the chapter as it comes into view. |
 | `js/gftv-links.js` | The column of GFTV's socials and links down the top left: keeps it below the header and moves it with the page when it does not fit. Its links are in `index.html`, ordered and explained in the comment above them. |
 | `js/liquid-glass.js` | Moves the shine on the liquid glass cards' edges with the scroll. |
 | `js/scene/paint.js` | The smudge on the line. |
