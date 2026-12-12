@@ -1778,6 +1778,12 @@ body { position: relative; }
   border-radius: 50%;
   background: var(--tint);
   color: var(--gftv-ink);
+  /* WCAG 1.4.11, non-text contrast. The dark icon on its disc is 4.6:1 (red)
+     to 13.6:1 (yellow). The disc alone would fade into a pale card (yellow
+     1.2:1, green 2.7:1, blue 3:1 on the Hello light card), so a ring in the
+     text colour outlines it: 13.5:1 or more on the card in every theme and
+     mode. A border, not a shadow, so it stays in forced colours too. */
+  border: 2px solid var(--text);
 }
 .perk-icon svg { width: 22px; height: 22px; }
 .perk h3 { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.3rem; }

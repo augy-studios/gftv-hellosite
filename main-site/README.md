@@ -26,7 +26,7 @@ Analytics.
    you and gets eaten, while the caption goes from "Takagi when?" to "Takagi
    now." to "Takagi eaten."
 5. **Wait, what is GFTV?** From the About page on the GFTV blog.
-6. **Get your own OneLink, free.** An advert for OneLink GFTV
+6. **Get your own OneLink for free!** An advert for OneLink GFTV
    (links.gftv.asia), GFTV's own link-in-bio page, for readers who have no
    links page yet, or who do not want to pay for features elsewhere: it is
    free, with no paid tiers. The words and a "Choose your page name" field on
