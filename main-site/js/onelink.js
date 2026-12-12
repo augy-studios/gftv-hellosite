@@ -90,10 +90,13 @@ export function initOneLink() {
   }
 
   // What the phone shows: the typed name, or an example, or the placeholder.
-  function show(slug, { qr = true } = {}) {
+  // The examples show exactly what is typed, so between two of them the
+  // phone is blank for a moment rather than flashing "Your name"; the
+  // no-break space keeps the name's line, so nothing below it jumps.
+  function show(slug, { qr = true, demo = false } = {}) {
     setPlaceholder();
-    mockSlug.textContent = slug || input.placeholder || 'yourname';
-    mockName.textContent = slug || t('onelink.mock.name');
+    mockSlug.textContent = slug || (demo ? '' : input.placeholder || 'yourname');
+    mockName.textContent = slug || (demo ? '\u00a0' : t('onelink.mock.name'));
     if (qr) drawQr(slug || input.placeholder || 'yourname');
   }
   function bump() {
@@ -141,7 +144,7 @@ export function initOneLink() {
       const word = EXAMPLES[which];
       if (typing) {
         length += 1;
-        show(word.slice(0, length), { qr: length === word.length });
+        show(word.slice(0, length), { qr: length === word.length, demo: true });
         if (length === word.length) {
           typing = false;
           demoTimer = setTimeout(step, HOLD_MS);
@@ -149,7 +152,7 @@ export function initOneLink() {
         }
       } else {
         length -= 1;
-        show(word.slice(0, length), { qr: false });
+        show(word.slice(0, length), { qr: false, demo: true });
         if (length === 0) {
           typing = true;
           which = (which + 1) % EXAMPLES.length;
