@@ -162,8 +162,10 @@ switches to that layout.
   edge of `.liquid`.
 - **No brand colours, with one logged exception.** The OneLink chapter uses
   the four GFTV colours (the wordmark's red, yellow, green and blue, the same
-  as the background shapes) as flat fills: the sample phone's links, the
-  perks' icon discs and the shapes round the phone, with dark ink on them
+  as the background shapes) as flat colour: the sample phone's links and the
+  shapes round the phone, with dark ink on them, and the perks' icons, each in
+  its colour on a glass disc ringed in the same colour (clear glass in dark
+  mode, smoked glass in light mode so the yellow stays visible)
   (`--gftv-*` in section 1 of `style.css`). They are the same in every theme.
   It was asked for, to make the advert lively; it is flat colour, never a
   gradient, and stays in that chapter.

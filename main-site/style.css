@@ -337,8 +337,9 @@ html[lang="cia"] { word-break: keep-all; }
 :root { --qr-bg: #ffffff; --qr-fg: #000000; }
 
 /* The four GFTV colours, the red, yellow, green and blue of the wordmark,
-   as flat fills in the OneLink GFTV chapter (section 3, "7. OneLink"): the
-   sample phone's links, the perks' icons and the shapes round the phone. The
+   as flat colour in the OneLink GFTV chapter (section 3, "7. OneLink"): the
+   sample phone's links, the perks' icons and their glass discs, and the
+   shapes round the phone. The
    same colours as the background shapes (SHAPE_COLOURS in js/shapes-data.js),
    and the same in every theme, as brand colours are. Logged in the README as
    the theme's one other exception to "no brand colours". --gftv-ink is the
@@ -350,6 +351,8 @@ html[lang="cia"] { word-break: keep-all; }
   --gftv-green: #16ae1a;
   --gftv-blue: #0090ff;
   --gftv-ink: #141414;
+  /* The gloss on the top edge of the perks' smoked glass discs (light mode). */
+  --gftv-smoke-gloss: rgba(255, 255, 255, 0.28);
 }
 
 /* The light caught by the liquid glass cards (.liquid): the slight shine
@@ -1758,7 +1761,8 @@ body { position: relative; }
 .confetti-5 { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--gftv-yellow); inset-block-start: 46%; inset-inline-start: 0; animation-delay: -3s; animation-duration: 6s; }
 .confetti-6 { width: 1.6rem; height: 1.6rem; border-radius: 3px; background: var(--gftv-red); inset-block-start: 52%; inset-inline-end: 0; rotate: -15deg; animation-delay: -5s; }
 
-/* The perks: six cards, each with its icon on a disc of one of the colours. */
+/* The perks: six cards, each with its icon in one of the colours on a glass
+   disc ringed in the same colour. */
 .onelink-perks {
   list-style: none;
   display: grid;
@@ -1776,14 +1780,30 @@ body { position: relative; }
   height: 44px;
   margin-bottom: 0.8rem;
   border-radius: 50%;
-  background: var(--tint);
-  color: var(--gftv-ink);
-  /* WCAG 1.4.11, non-text contrast. The dark icon on its disc is 4.6:1 (red)
-     to 13.6:1 (yellow). The disc alone would fade into a pale card (yellow
-     1.2:1, green 2.7:1, blue 3:1 on the Hello light card), so a ring in the
-     text colour outlines it: 13.5:1 or more on the card in every theme and
-     mode. A border, not a shadow, so it stays in forced colours too. */
-  border: 2px solid var(--text);
+  /* A glass disc, its icon and its ring all in the disc's colour. In dark
+     mode the glass is clear with a breath of the colour; in light mode it is
+     smoked (mostly ink), because the pale cards would swallow a yellow icon
+     on clear glass (1.2:1). Flat colour and blur, never a gradient: the gloss
+     is an inset highlight along the top edge. */
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  color: var(--tint);
+  /* WCAG 1.4.11, non-text contrast: on the smoked glass the icons are 5:1
+     (red) to 14:1 (yellow), and on clear glass over the dark cards 5:1 or
+     more. A border, not a shadow, so the ring stays in forced colours too. */
+  border: 1.5px solid var(--tint);
+  backdrop-filter: blur(8px) saturate(160%);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  box-shadow:
+    var(--shadow) 0 4px 12px,
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 color-mix(in srgb, var(--tint) 35%, transparent);
+}
+:root[data-mode="light"] .perk-icon {
+  background: color-mix(in srgb, var(--gftv-ink) 78%, transparent);
+  box-shadow:
+    var(--shadow) 0 4px 12px,
+    inset 0 1px 0 var(--gftv-smoke-gloss),
+    inset 0 -1px 0 color-mix(in srgb, var(--tint) 35%, transparent);
 }
 .perk-icon svg { width: 22px; height: 22px; }
 .perk h3 { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.3rem; }
