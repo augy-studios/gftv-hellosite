@@ -1364,7 +1364,15 @@ body { position: relative; }
   gap: 1rem;
 }
 .step { padding: 1.5rem; }
+/* The same glass disc as the OneLink perks' (.perk-icon, section 3, "7.
+   OneLink"), in the theme's own colour: the icon and the ring are
+   --brand-dark, which each theme already darkens for light pages, so the
+   glass stays clear in both modes (smoked glass would sink it, 1.7:1 on
+   Classic light). The colour wash is fainter in light mode so the icon keeps
+   3:1 on the pale Hello card (Classic light 4.5:1, dark modes 5:1 or more).
+   Flat colour and blur, never a gradient. */
 .step-icon {
+  --tint: var(--brand-dark);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1372,8 +1380,18 @@ body { position: relative; }
   height: 44px;
   margin-bottom: 0.85rem;
   border-radius: 50%;
-  background: var(--brand-dark);
-  color: var(--brand-on);
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  color: var(--tint);
+  border: 1.5px solid var(--tint);
+  backdrop-filter: blur(8px) saturate(160%);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  box-shadow:
+    var(--shadow) 0 4px 12px,
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 color-mix(in srgb, var(--tint) 35%, transparent);
+}
+:root[data-mode="light"] .step-icon {
+  background: color-mix(in srgb, var(--tint) 5%, transparent);
 }
 .step-icon svg { width: 22px; height: 22px; }
 .step h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.35rem; }
