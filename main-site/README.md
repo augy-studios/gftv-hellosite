@@ -73,8 +73,7 @@ track between them fills as you scroll, and each dot is a link to its chapter
 that shows the chapter's name on hover or focus.
 
 Down the top left of the page, from just below the header, float GFTV's
-socials and links, each icon a glass circle of its own (the same glass as the
-cards, with no bar behind them). The icons are faint until one of them is
+socials and links, each icon a glass circle of its own (with no bar behind them). The icons are faint until one of them is
 hovered or has keyboard focus; then the whole column comes up to full
 strength. Touch screens, which cannot hover, show them stronger at rest (the top right in a right-to-left language, as
 the section dots move to the left there). The social platforms come first,
