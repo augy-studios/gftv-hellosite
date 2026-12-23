@@ -427,6 +427,14 @@ img, svg { display: block; max-width: 100%; }
   box-shadow: var(--shadow) 0 8px 24px, inset 0 1px 0 var(--glass-highlight);
 }
 
+/* Only dialogs are glass; content cards are plain. */
+.glass-card:not(.modal) {
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 /* focus, see the audit section of the theme */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -787,8 +795,7 @@ body { display: flex; flex-direction: column; min-height: 100dvh; }
 /* The GFTV links column (index.html, js/gftv-links.js): GFTV's socials and
    links floating down the top left of the page, the top right in a
    right-to-left language (the section dots take the other side). No bar
-   behind them: each icon is a glass circle of its own, the same glass as the
-   site's cards. The column hangs from the bottom of the sticky header, so it
+   behind them: each icon is a glass circle of its own. The column hangs from the bottom of the sticky header, so it
    moves with it. The script holds it to the room below the header
    (--links-room) and scrolls it with the page when it is taller than that;
    its overflow is hidden, so it has no scroll bar and the wheel scrolls the
@@ -1310,13 +1317,11 @@ body { position: relative; }
 @keyframes hint-bob { 50% { transform: translateY(4px); } }
 .scene-off .scroll-hint { display: none; }
 
-/* Liquid glass: the content cards (the three steps, and "Wait, what is
-   GFTV?"). A lighter glass than the theme's, so the background shapes and the
-   line show through as shapes rather than a smudge, with a blur just strong
-   enough that nothing behind the text competes with it. A slight shine runs
-   along its edge, like light on the rim of glass: as the card moves up the
-   screen, js/liquid-glass.js moves --shine from 1 to 0 and the shine travels
-   round the edge with it; with reduced motion it holds still.
+/* The content cards (the three steps, "Wait, what is GFTV?" and the OneLink
+   perks): plain cards with a slight shine along the edge, like light on the
+   rim of glass: as the card moves up the screen, js/liquid-glass.js moves
+   --shine from 1 to 0 and the shine travels round the edge with it; with
+   reduced motion it holds still.
 
    The shine is a soft gradient. It is HelloSpot's one exception to the
    theme's no-gradients rule, asked for and logged in the README, and it stays
@@ -1325,17 +1330,9 @@ body { position: relative; }
   --shine: 0.5;
   position: relative;
   isolation: isolate;
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
-  /* A firmer outline than the theme's glass, so the light shimmer along the
-     edge has something to run across on a pale page. */
+  /* A firmer outline than the theme's, so the light shimmer along the edge
+     has something to run across on a pale page. */
   border-color: var(--border-strong);
-  backdrop-filter: blur(6px) saturate(130%);
-  -webkit-backdrop-filter: blur(6px) saturate(130%);
-  box-shadow:
-    var(--shadow) 0 8px 24px,
-    inset 0 1px 0 var(--glass-highlight),
-    inset 1px 0 0 color-mix(in srgb, var(--glass-shine) 45%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, var(--text) 6%, transparent);
 }
 /* The shine along the edge: a soft bright band across a ring as thin as a
    border (the mask keeps only the ring). Its position follows --shine. */
@@ -1909,3 +1906,51 @@ html:is([lang="ar"], [lang="ar-PS"], [lang="ms-Arab"], [lang="fa"]) :is(.hero h1
 html[lang="dv"] :is(.hero h1, .chapter h2, .takagi-line, .not-found-title) { line-height: 1.5; }
 html[lang="dz"] :is(.hero h1, .chapter h2, .takagi-line, .not-found-title) { line-height: 1.6; }
 html[lang="dz"] body { line-height: 1.8; }
+
+/* ---------------------------------------------------------------------- */
+/* Liquid glass (../docs/liquid-glass-spec.md)                             */
+/* ---------------------------------------------------------------------- */
+
+:root { --brand-ink: var(--brand-text); }
+
+/* The dialog blurs the page itself, so its backdrop must not. */
+.liquid-glass .modal-backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 0.2s ease, visibility 0s linear 0s;
+}
+.liquid-glass .modal-backdrop.hidden {
+  opacity: 1;
+  background-color: transparent;
+  transition: background-color 0.18s ease, visibility 0s linear 0.18s;
+}
+
+/* The header is glass only once the page has scrolled under it. */
+.liquid-glass .site-header:not(.stuck)::before {
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.liquid-glass .site-header.stuck::before {
+  background-color: var(--lens-tint);
+  -webkit-backdrop-filter: blur(7px) saturate(1.5);
+  backdrop-filter: blur(4px) var(--lens-bend,) blur(1.5px) saturate(1.5);
+}
+
+/* The links column keeps its fade, grow and hover. */
+.liquid-glass .gftv-links a[data-lens] {
+  transition: background-color var(--motion) ease, color var(--motion) ease,
+    transform var(--motion) ease, scale 0.35s cubic-bezier(0.3, 1.9, 0.5, 1),
+    opacity 0.3s ease 0.15s;
+}
+.liquid-glass .gftv-links:is(:hover, :focus-within) a[data-lens] { transition-delay: 0s; }
+.liquid-glass .gftv-links a[data-lens]:is(:hover, :focus-visible) {
+  --lens-tint: color-mix(in srgb, var(--surface-hover) 50%, color-mix(in srgb, var(--bg) 62%, transparent));
+}
+.liquid-glass .gftv-links a[data-lens]:focus-visible {
+  box-shadow: var(--lens-lit), 0 0 0 4px color-mix(in srgb, var(--text) 45%, transparent) !important;
+}
+
+.liquid-glass .update-notice {
+  --lens-tint: color-mix(in srgb, color-mix(in srgb, var(--brand-dark) 12%, var(--bg)) 70%, transparent);
+}

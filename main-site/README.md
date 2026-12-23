@@ -131,7 +131,8 @@ switches to that layout.
 | `js/section-dots.js` | The dots that stand in for the scroll bar. |
 | `js/onelink.js` | The OneLink GFTV chapter: tidies the name in its field, shows it on the sample phone with its QR code, types the GFTV team's page names while the field is empty, and reveals the chapter as it comes into view. |
 | `js/gftv-links.js` | The column of GFTV's socials and links down the top left: keeps it below the header and moves it with the page when it does not fit. Its links are in `index.html`, ordered and explained in the comment above them. |
-| `js/liquid-glass.js` | Moves the shine on the liquid glass cards' edges with the scroll. |
+| `js/liquid-glass.js` | Moves the shine on the content cards' edges with the scroll. |
+| `js/glass.js`, `js/glass-page.js`, `liquid-glass.css` | Liquid glass, see below. |
 | `js/scene/paint.js` | The smudge on the line. |
 | `js/blob-images.js` | Shows pictures through `blob:` URLs, for the page and the 3D scene. |
 | `assets/i18n/` | The words of the site in each language, and the code that swaps them. See Languages below. |
@@ -155,7 +156,7 @@ switches to that layout.
   refuses them. Put scripts in files and set styles with `element.style` or
   classes.
 - **No gradients, with one logged exception.** The theme forbids gradients.
-  HelloSpot's liquid glass cards (`.liquid` in `style.css`: the three steps and
+  HelloSpot's content cards (`.liquid` in `style.css`: the three steps and
   "Wait, what is GFTV?") have a slight shine along their edge, a soft gradient
   that moves round the edge with the scroll (`js/liquid-glass.js`). That is
   the only place a gradient is allowed; it was asked for, and stays on the
@@ -178,6 +179,16 @@ switches to that layout.
   sentence on the page gets a key there (and in every other language file),
   and the element gets `data-i18n="the.key"`, or `t('the.key')` in a script.
   See Languages below.
+
+## Liquid glass
+
+The header (once the page scrolls under it), the GFTV links column, the update
+bar and the dialogs are liquid glass, as set out in
+`../docs/liquid-glass-spec.md`. Content cards are plain. `js/glass.js` lists
+what is glass, `js/glass-page.js` and `liquid-glass.css` draw it, and the end
+of `style.css` fits it to the site. The bend shows in Chromium browsers; others
+get frosted glass. The theme dialog has a Graphics setting: Low goes back to
+the frosted look.
 
 ## Languages
 
