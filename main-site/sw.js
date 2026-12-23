@@ -17,7 +17,7 @@
 //                          ramen photos, fetched by js/blob-images.js)
 //   other origins          never touched (Google Analytics)
 
-const VERSION = 52;
+const VERSION = 53;
 // Every cache this site has made starts with PREFIX, including release 1's
 // date-named one, so activate clears them all but the current.
 const PREFIX = 'gftv-hellospot-';
@@ -172,6 +172,7 @@ const PRECACHE = [
   '/js/backdrop-static.js',
   '/js/liquid-glass.js',
   '/js/glass.js',
+  '/js/glass-blobs.js',
   '/js/glass-page.js',
   '/js/section-dots.js',
   '/js/gftv-links.js',
