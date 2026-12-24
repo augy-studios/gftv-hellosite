@@ -1006,7 +1006,8 @@ body { display: flex; flex-direction: column; min-height: 100dvh; }
 .lang-option .lang-label { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.5rem; min-width: 0; }
 .lang-option .lang-variant { font-weight: 500; color: var(--text-muted); }
 .lang-option .lang-check { flex: none; visibility: hidden; color: var(--brand-text); }
-.lang-option[aria-current="true"] .lang-check { visibility: visible; }
+/* Inherit, not visible: visible would show the tick through a closed dialog. */
+.lang-option[aria-current="true"] .lang-check { visibility: inherit; }
 .lang-option .lang-check svg { width: 18px; height: 18px; }
 .lang-option:focus-visible,
 .lang-more:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
