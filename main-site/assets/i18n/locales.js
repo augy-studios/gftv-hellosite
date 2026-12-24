@@ -24,7 +24,10 @@
 // is an English variant too. Its code is not en-SG, so a device set to
 // Singapore English still gets British English unless the reader picks
 // Singlish. Tagalog likewise has Taglish (tl-TAGLISH), Tagalog mixed with
-// English as Manila speaks it, in the Tagalog row. Naijá Pidgin (pcm, Nigerian Pidgin) is a language of
+// English as Manila speaks it, in the Tagalog row, and so does Tagalog in
+// Baybayin (tl-Tglg), its script from before Latin letters, written by
+// tools/make-baybayin.py from tl.json: run it again after changing any Tagalog
+// wording. Naijá Pidgin (pcm, Nigerian Pidgin) is a language of
 // its own, not a variant of English, so it has its own row.
 //
 // Cia-Cia (cia), the language of southern Buton in Indonesia, is written in
@@ -121,6 +124,7 @@ import loLatn from './lo-Latn.json' with { type: 'json' };
 import vi from './vi.json' with { type: 'json' };
 import tl from './tl.json' with { type: 'json' };
 import tlTAGLISH from './tl-TAGLISH.json' with { type: 'json' };
+import tlTglg from './tl-Tglg.json' with { type: 'json' };
 import tet from './tet.json' with { type: 'json' };
 import dz from './dz.json' with { type: 'json' };
 import dzLatn from './dz-Latn.json' with { type: 'json' };
@@ -235,6 +239,7 @@ export const locales = {
   'vi': vi,
   'tl': tl,
   'tl-TAGLISH': tlTAGLISH,
+  'tl-Tglg': tlTglg,
   'tet': tet,
   'dz': dz,
   'dz-Latn': dzLatn,
@@ -348,6 +353,7 @@ export const registry = [
   { code: 'vi', name: 'Tiếng Việt', dir: 'ltr', en: 'Vietnamese' },
   { code: 'tl', name: 'Tagalog', dir: 'ltr', en: ['Tagalog', 'Filipino'] },
   { code: 'tl-TAGLISH', name: 'Tagalog (Taglish)', abbr: 'tl-EN', dir: 'ltr', en: ['Taglish', 'Tagalog English', 'Englog', 'Filipino', 'Tagalog'], regions: ['PH'] },
+  { code: 'tl-Tglg', name: 'ᜆᜄᜎᜓᜄ᜔ (ᜊᜌ᜔ᜊᜌᜒᜈ᜔)', dir: 'ltr', en: ['Baybayin', 'Babayin', 'Alibata', 'Tagalog in Baybayin', 'Tagalog script', 'Filipino', 'Tagalog'], regions: ['PH'] },
   { code: 'tet', name: 'Tetun', dir: 'ltr', en: ['Tetum', 'Tetun', 'East Timor'] },
   { code: 'dz', name: 'རྫོང་ཁ', dir: 'ltr', en: ['Dzongkha', 'Bhutanese', 'Bhutan'], regions: ['BT'] },
   { code: 'dz-Latn', name: 'Dzongkha (Romanised)', dir: 'ltr', en: ['Dzongkha', 'Bhutanese', 'Bhutan', 'Roman Dzongkha', 'Romanised Dzongkha', 'Romanized Dzongkha'], regions: ['BT'] },

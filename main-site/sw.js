@@ -17,7 +17,7 @@
 //                          ramen photos, fetched by js/blob-images.js)
 //   other origins          never touched (Google Analytics)
 
-const VERSION = 53;
+const VERSION = 54;
 // Every cache this site has made starts with PREFIX, including release 1's
 // date-named one, so activate clears them all but the current.
 const PREFIX = 'gftv-hellospot-';
@@ -67,6 +67,7 @@ const PRECACHE = [
   '/assets/i18n/vi.json',
   '/assets/i18n/tl.json',
   '/assets/i18n/tl-TAGLISH.json',
+  '/assets/i18n/tl-Tglg.json',
   '/assets/i18n/tet.json',
   '/assets/i18n/ko-KR.json',
   '/assets/i18n/ko-KP.json',

@@ -187,6 +187,25 @@ html[lang="su"] {
     'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
+/* Tagalog in Baybayin: Noto Sans Tagalog, for Baybayin only (Latin stays in
+   Proxima Nova). Many devices have no Baybayin font, and older ones lack its
+   letter for r, so it is self hosted (assets/fonts/
+   NotoSansTagalog-Regular.woff2, 6 KB, one weight, SIL OFL, licence beside
+   it). Fetched only on Baybayin, and when the language dialog shows its name,
+   which would be empty boxes without it. */
+@font-face {
+  font-family: 'Noto Sans Tagalog';
+  src: url('/assets/fonts/NotoSansTagalog-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+1700-171F, U+1735-1736, U+200C-200D, U+25CC;
+}
+html[lang="tl-Tglg"], .lang-option[lang="tl-Tglg"] {
+  --font: 'Proxima Nova', 'Noto Sans Tagalog', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
 /* Old Irish: Noto Sans Ogham, for the Ogham letters only (Latin stays in
    Proxima Nova). Few devices have Ogham, so it is self hosted (assets/fonts/
    NotoSansOgham-Regular.woff2, 4 KB, one weight, SIL OFL, licence beside it),
@@ -1907,6 +1926,8 @@ html:is([lang="ar"], [lang="ar-PS"], [lang="ms-Arab"], [lang="fa"]) :is(.hero h1
 html[lang="dv"] :is(.hero h1, .chapter h2, .takagi-line, .not-found-title) { line-height: 1.5; }
 html[lang="dz"] :is(.hero h1, .chapter h2, .takagi-line, .not-found-title) { line-height: 1.6; }
 html[lang="dz"] body { line-height: 1.8; }
+/* Baybayin's kudlit sit above and below the letters too. */
+html[lang="tl-Tglg"] :is(.hero h1, .chapter h2, .takagi-line, .not-found-title) { line-height: 1.4; }
 
 /* ---------------------------------------------------------------------- */
 /* Liquid glass (../docs/liquid-glass-spec.md)                             */

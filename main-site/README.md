@@ -192,10 +192,10 @@ the frosted look.
 ## Languages
 
 Every word on the site is in a language file, and a button next to the theme
-button in the header picks the language. There are 110, listed in
+button in the header picks the language. There are 111, listed in
 `assets/i18n/locales.js`, with British English as the source and default.
 They include English (US), Pirate, uwu, Singlish (`en-SINGLISH`), Braille
-and Morse code, Taglish (`tl-TAGLISH`) beside Tagalog, Naijá
+and Morse code, Taglish (`tl-TAGLISH`) and Tagalog in Baybayin (`tl-Tglg`) beside Tagalog, Naijá
 (Nigerian) Pidgin, Latin, a romanised variant
 (`-Latn`) of every language not written in Latin letters (Arabic's is
 Arabizi, Hebrew's `he-Latn`, and Persian's Finglish, `fa-Latn`), Palestinian Arabic (`ar-PS`, written as
@@ -235,7 +235,7 @@ Write the Cree in lower case: a word with a capital letter, or with a letter
 SRO does not have, is kept in Latin letters, which is how brand names and
 English loanwords stay as they are.
 
-Five more pairs work the same way: one file by hand, the other written from
+Six more pairs work the same way: one file by hand, the other written from
 it by a script in `../tools/`, which keeps brand names, web addresses and
 `{placeholders}` as they are. Run the script after changing the hand-written
 file:
@@ -247,13 +247,16 @@ file:
 | Old Irish, ᚛ᚌᚑᚔᚇᚓᚂᚉ᚜ (`sga`) and Goídelc (Latin) (`sga-Latn`) | `sga-Latn.json` | `make-ogham.py` | Letter for letter, without length marks; words a space mark apart, each run framed by the feather marks ᚛ ᚜. |
 | Русиньскый (`rue`) and Rusyn'skŷj (Romanised) (`rue-Latn`); Руски (Войводина) (`rue-RS`) and Ruski (Romanised) (`rue-Latn-RS`) | `rue.json`, `rue-RS.json` | `make-rusyn-latin.py` | Carpathian Rusyn in the Prešov standard, and Pannonian Rusyn, the separate standard of Vojvodina, as a regional variant in the same row. Both romanised letter for letter with Slovak-style letters (č š ž, ch for х, ŷ for ы, ' for ь; Pannonian и is i). The script stops on a word that mixes Cyrillic and Latin letters. |
 | Türkçe (`tr`) and Armeno-Turkish, Թիւրքչէ (Հայատառ) (`tr-Armn`) | `tr.json` | `make-armeno-turkish.py` | The Armenian alphabet with its Western Armenian values, as Armenian presses printed Turkish before 1928 (b պ, d տ, k ք, ç չ, ı ը, ö էօ, ü իւ; Efkâr is Էֆքեար). |
+| Tagalog (`tl`) and Tagalog in Baybayin, ᜆᜄᜎᜓᜄ᜔ (ᜊᜌ᜔ᜊᜌᜒᜈ᜔) (`tl-Tglg`) | `tl.json` | `make-baybayin.py` | The modern spelling, which writes every sound: a kudlit above for e or i and below for o or u, the krus-kudlit ᜔ on a consonant with no vowel, ᜍ for r, ᜵ for a comma and ᜶ for a full stop. English loanwords are respelled first as Filipinos say them (website is websayt), from a list in the script, which stops on a word with a letter Baybayin does not have. |
 
 **Wording that still needs a native speaker.** The Cherokee (`chr-Latn.json`),
 Cia-Cia (`cia-Latn.json`) and Old Irish (`sga-Latn.json`) wording is a best
 attempt that no speaker has checked yet, Cherokee least sure of all; Plains
 Cree (`crk-Latn.json`), Sundanese (`su-Latn.json`) and Carpathian Rusyn (`rue.json`) are
 closer but worth a read too; Pannonian Rusyn (`rue-RS.json`) needs it more. The scripts these files are turned into follow fixed rules, so a
-reviewer only edits the hand-written file and runs its tool again. Take a
+reviewer only edits the hand-written file and runs its tool again. For
+Baybayin (`tl-Tglg`), it is the list of respelled loanwords (`RESPELL` in
+`make-baybayin.py`) that wants a Filipino reader. Take a
 language off this list once someone who speaks it has been through it.
 
 The OneLink chapter's wording (`onelink.*`, `dots.onelink`) was translated
@@ -422,7 +425,9 @@ Plains Cree's syllabics are set the same way in Noto Sans Canadian Aboriginal
 67 KB), fetched only on Plains Cree; Sundanese in Noto Sans Sundanese
 (`assets/fonts/NotoSansSundanese-Variable.woff2`, 9 KB) and Old Irish's Ogham
 in Noto Sans Ogham (`assets/fonts/NotoSansOgham-Regular.woff2`, 4 KB), each
-fetched only on its language, since few devices have either script. Cherokee
+fetched only on its language, since few devices have either script. Baybayin
+is set in Noto Sans Tagalog (`assets/fonts/NotoSansTagalog-Regular.woff2`,
+6 KB), fetched on Baybayin and when the language dialog shows its name. Cherokee
 and Armenian need no font of their own: Windows, Apple devices and Android all
 have them. All are SIL OFL, licences beside them.
 
